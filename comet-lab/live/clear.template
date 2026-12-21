@@ -1,0 +1,124 @@
+<!doctype html><html lang="hi-Latn"><head><meta charset="utf-8"><title>SOHO • 5 photos ka comparison</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080d13;color:#f5f8fc;font-family:"Segoe UI",sans-serif;font-size:16px}main{max-width:min(1280px,100vw);margin:auto}canvas{width:100%;display:block;height:auto}nav,.controls{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:9px;padding:10px 8px}button,a{font:inherit;color:inherit;background:#101b26;border:1px solid #293a48;cursor:pointer;padding:9px 13px;border-radius:6px}button:hover{border-color:#70e3cd}button.active{color:#70e3cd;border-color:#70e3cd}button#play{background:#72e9d3;color:#071119;font-weight:600}.note{max-width:930px;margin:12px auto 28px;color:#b4c2d1;line-height:1.55;padding:0 16px}a{color:#7de3d4;text-decoration:none}a[hidden]{display:none}#strip{margin-top:2px} @media(max-width:650px){button,a{font-size:14px;padding:7px 10px}.note{font-size:14px}nav{gap:6px}}
+</style></head><body><main>
+<canvas width="1600" height="1000" aria-label="SOHO exposures, source image, fixed crop and contrast view"></canvas>
+<nav><button id="play">▶ Play</button><button id="poster">5 photos</button><button id="prev">‹</button><button id="next">›</button><button id="show">Spot dikhao</button><a target="_blank" rel="noopener" id="src">Original PNG ↗</a></nav>
+<div class="controls" id="strip"></div>
+<p class="note">Play par ek hi jagah ki photos badalti hain. Kisi bhi time ko select karke pause karo. “Spot dikhao” sirf un photos par kaam karta hai jahan paas mein extra roshni mili. Grey view mein sabhi photos ka background ghata kar same contrast lagaya hai. Grey pixels ki width se object ka size nahi pata chalta.</p>
+</main><script>
+const data=__DATA__;
+const $=id=>document.getElementById(id), c=document.querySelector('canvas'),g=c.getContext('2d',{alpha:false});
+const bg='#080d13',white='#f1f6fa',quiet='#acbbca',mint='#65f4d3',orange='#ffbd7c',line='#283541',dim='#8397aa';
+const box=(x,y,w,h,k)=>{g.fillStyle=k;g.fillRect(x,y,w,h)};
+function text(s,x,y,size=28,color=white,weight=500,anchor='left',face='"Segoe UI", Arial'){
+ g.font=weight+' '+size+'px '+face;g.textAlign=anchor;g.textBaseline='alphabetic';g.fillStyle=color;g.fillText(s,x,y)
+}
+const mono=(s,x,y,size,col,anchor='left')=>text(s,x,y,size,col,500,anchor,'Consolas,monospace');
+function frame(){
+ box(0,0,1600,1000,bg);box(60,50,12,12,mint);mono('SOHO / LASCO C2',89,65,25,white);
+ mono('21 DEC 2026     /     UTC',786,65,24,quiet,'center');
+ mono('UNCONFIRMED',1540,65,25,orange,'right');box(60,94,1480,2,line)
+}
+function arrow(x,y,m){
+ const side=x-m>188?1:-1;
+ g.save();g.translate(x,y);g.scale(-side,1);g.lineJoin='round';g.lineCap='round';
+ for(let [col,b] of [['#071620',11],[mint,6]]){
+ g.strokeStyle=col;g.lineWidth=b;g.beginPath();g.moveTo(-78,0);g.lineTo(-24,0);g.moveTo(-40,-14);g.lineTo(-24,0);g.lineTo(-40,14);g.stroke()
+ }
+ g.restore()
+}
+function annot(i,x,y,s,x0,y0){
+ const a=data[i];if(!a.nearby)return;
+ arrow(x+(a.peak[0]+.5-x0)*s,y+(a.peak[1]+.5-y0)*s,x)
+}
+function photo(a,x,y,s,x0,y0,w,h,filtered){
+ g.imageSmoothingEnabled=false;
+ g.drawImage(filtered?a.grey:a.img,x0,y0-(filtered?640:0),w,h,x,y,w*s,h*s);
+ g.imageSmoothingEnabled=true;
+}
+function strip(mark=true){
+ frame();text('Kya ye ek hi object hai?',60,172,60,white,650);
+ text(mark?'Har arrow ek bright spot dikhata hai. Paanchon photos mein zoom aur jagah same hain.':'Ab bina arrows ke dekho. Har photo mein wahi hissa hai.',60,227,33,quiet);
+ const loc=[60,354,665,959,1253];
+ for(let i=0;i<5;i++){
+  let X=loc[i],Y=321;mono(data[i].time,X+144,293,34,white,'center');
+  photo(data[i],X,Y,6,66,844,48,80,true);
+  if(mark)annot(i,X,Y,6,66,844);
+ }
+ box(652,315,3,493,orange);text('38 min ka gap',653,854,28,orange,650,'center');
+ text('Background hataya hai. Isse noise bhi zyada dikhta hai.',60,935,31,white,500);
+ mono('ESA / NASA   ·   SOHO',1540,935,22,quiet,'right');
+}
+function show(i,hint=false){
+ let a=data[i];frame();
+ let title=i<5?'Ek hi jagah ko teen tarah se dekho':'Baad ki photos mein kya dikha?';
+ text(title,60,171,52,white,650);mono(a.time+' UTC',1540,166,54,mint,'right');
+ let subtitle=i===2?'Pichhli photo ke 38 minute baad. Beech ki movement record nahi hui.':i>=5?'Jahan agla spot expected tha, wahan utna saaf signal nahi mila.':'Left par poori photo hai. White square ke andar wala hissa zoom kiya hai.';
+ text(subtitle.replace('White square','White box'),60,221,31,i===2?orange:quiet);
+ const Y=296,S=624,X=61,xc=774,xr=1186;
+ text('SOHO ki photo',X,274,26,white,600);text('Original zoom',xc,274,26,white,600);text('Background hataya',xr,274,26,white,600);
+ g.drawImage(a.img,X,Y,S,S);
+ g.strokeStyle='white';g.lineWidth=3;g.strokeRect(X+64*S/1024,Y+820*S/1024,52*S/1024,104*S/1024);
+ photo(a,xc,Y,6,64,820,52,104,false);
+ photo(a,xr,Y,6,64,820,52,104,true);
+ if(hint&&a.nearby){annot(i,xc,Y,6,64,820);annot(i,xr,Y,6,64,820)}
+ text('Beech ka white circle Suraj ka size dikhata hai.',X,964,24,quiet);
+ text('Dono zoom mein wahi pixels hain.',xc,964,25,quiet);
+}
+function end(){
+ frame();text('Doosra object confirm nahi hua.',60,170,57,white,650);
+ text('Agli 3 photos mein jahan spot ki ummeed thi, wahan orange brackets hain.',60,225,32,quiet);
+ const xs=[60,443,826,1209],b=[4,5,6,7];
+ for(let j=0;j<4;j++){
+  let i=b[j],x=xs[j];
+  mono(data[i].time,x+164,297,33,j?quiet:mint,'center');
+  photo(data[i],x,320,8,80,819,41,56,true);
+  if(!j)annot(i,x,320,8,80,819);
+  if(j){
+   const u=x+(data[i].curve[0]-80+.5)*8,v=320+(data[i].curve[1]-819+.5)*8;
+   g.save();g.lineWidth=3;g.strokeStyle=orange;g.shadowColor=bg;g.shadowBlur=3;
+   for(let s of [-1,1])for(let t of [-1,1]){
+    g.beginPath();g.moveTo(u+17*s,v+27*t);g.lineTo(u+27*s,v+27*t);g.lineTo(u+27*s,v+17*t);g.stroke();
+   }g.restore();
+  }
+ }
+ text('Brackets ke andar signal kaafi kamzor hai.',60,855,40,white,650);
+ text('Ye ek hi object tha ya image noise, abhi pata nahi.',60,918,33,quiet);
+}
+const seq=[[-1,3300],[0,2200],[1,1550],[2,2650],[3,1450],[4,1550],[-2,2050],[5,1450],[6,1200],[7,1200],[-3,3400]];
+const load=src=>new Promise((ok,fail)=>{let a=new Image;a.onload=()=>ok(a);a.onerror=fail;a.src=src});
+let timer=null,sel=-1,pointer=false;
+function stop(){if(timer!==null)clearTimeout(timer);timer=null;$('play').textContent='▶ Play'}
+function draw(i,point=false){
+ sel=i;pointer=point;
+ if(i===-3)end();else if(i<0)strip(i===-1);else show(i,point);
+ $('show').disabled=i<0||!data[i].nearby;$('show').style.opacity=$('show').disabled?.4:1;
+ $('show').textContent=point?'Arrow hatao':'Spot dikhao';
+ $('src').hidden=i<0;if(i>=0)$('src').href=data[i].url;
+ Array.from($('strip').children).forEach((b,k)=>b.className=k===i?'active':'')
+}
+function play(i){
+ if(i>=seq.length){stop();return}
+ let [frame,ms]=seq[i];draw(frame);$('play').textContent='Ⅱ Pause';timer=setTimeout(()=>play(i+1),ms)
+}
+window.ready=Promise.all(data.map(async a=>{
+ [a.img,a.diff]=await Promise.all([load(a.full),load(a.resid)]);
+ const q=document.createElement('canvas');q.width=300;q.height=370;const u=q.getContext('2d');u.drawImage(a.diff,0,0);
+ let px=u.getImageData(0,0,300,370);
+ for(let k=0;k<px.data.length;k+=4){
+  let v=Math.round(Math.max(0,(px.data[k]-82))*255/136);
+  px.data[k]=px.data[k+1]=px.data[k+2]=v
+ }
+ u.putImageData(px,0,0);a.grey=q;
+})).then(()=>{
+ data.forEach((a,i)=>{let el=document.createElement('button');el.textContent=a.time;el.onclick=()=>{stop();draw(i)};$('strip').appendChild(el)});
+ $('poster').onclick=()=>{stop();draw(-1)};
+ $('play').onclick=()=>{if(timer!==null)stop();else play(sel<0?0:seq.findIndex(r=>r[0]===sel))};
+ $('show').onclick=()=>{stop();draw(sel,!pointer)};
+ $('prev').onclick=()=>{stop();draw(sel<=0?data.length-1:sel-1)};
+ $('next').onclick=()=>{stop();draw(sel<0?0:(sel+1)%data.length)};
+ draw(-1);
+});
+</script></body></html>

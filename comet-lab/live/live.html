@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SOHO • 21 December field notes</title>
+<style>
+:root{color-scheme:dark;--bg:#080c12;--p:#101720;--ink:#f3f6f8;--sub:#a4b2c3;--stroke:#273440;--mint:#7ce6d6;--amber:#ffbe79}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}main{width:min(1100px,94%);margin:auto;padding-bottom:40px}header,.bar,nav,.controls{display:flex;align-items:center;gap:12px}header,.bar{justify-content:space-between}header{padding:16px 0;border-bottom:1px solid var(--stroke)}strong{font-weight:600}header b{font-weight:600;font-size:19px;letter-spacing:-.6px}small,.tag{font:12px Consolas,monospace;letter-spacing:.6px;color:var(--sub)}.tag{text-transform:uppercase}.amber{color:var(--amber)}.mint,a{color:var(--mint)}a{text-decoration:none}a:hover{text-decoration:underline}.heading{margin:22px 0 16px}h1,h2,p{margin:0}h1{font-size:clamp(26px,3vw,34px);letter-spacing:-1.2px;line-height:1.2;font-weight:600}p{color:var(--sub);margin:7px 0;font-size:14px}nav{padding:4px;background:#141d27;border-radius:10px;gap:4px;flex-shrink:0}button{background:#19232e;color:#d4ddea;cursor:pointer;border:1px solid var(--stroke);border-radius:7px;padding:8px 12px;font:inherit;font-size:14px}button:hover{border-color:var(--mint)}nav button{border-color:transparent;background:transparent}button[aria-pressed=true]{background:#233943;color:#f0fffc;border-color:#376861}#weak[aria-pressed=true]{background:#44311e;color:#fff4e7;border-color:#8a6540}
+.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;align-items:start}section,details{background:var(--p);border:1px solid var(--stroke);border-radius:14px;overflow:hidden}section+section{margin-top:14px}.top{padding:11px 15px}.scope{background:#06090d;display:grid;place-items:center}canvas{display:block;width:100%;height:auto}#full{width:min(100%,max(405px,calc(100vh - 308px)));aspect-ratio:1}.controls{padding:12px;gap:8px}#play{background:var(--mint);color:#082927;font-size:14px;min-width:45px;font-weight:600}input{width:100%;min-width:50px;accent-color:var(--mint)}.controls small{white-space:nowrap}.pad,details{padding:16px 19px}h2{font-size:18px;letter-spacing:-.25px;font-weight:600}#crop{border-radius:7px;margin:12px 0;background:black}.switches{display:flex;gap:8px;flex-wrap:wrap}.switches button{font-size:13px;padding:6px 9px}.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:16px}.metrics span{color:var(--sub);font-size:12px;display:block}.metrics b{font:16px/1.8 Consolas,monospace}.note{font-size:13px}.badge{font-size:13px;letter-spacing:.2px}#about{min-height:41px}.more{margin-top:18px}.strip{display:flex;gap:3px;margin:10px 0}.strip button{height:28px;flex-grow:1;background:#242f3e;padding:0;border:none;border-radius:3px}.strip button.lit{background:#426d67}.strip button.chosen{outline:2px solid #fff;outline-offset:1px}.strip button.afterGap{margin-left:16px}.proof{width:100%;display:block;border-radius:5px;margin:12px 0}.links{display:flex;gap:15px;flex-wrap:wrap;font-size:13px;margin-top:10px}.links a{text-decoration:underline;text-underline-offset:4px}summary{cursor:pointer;font-size:16px;font-weight:600}details{margin-top:15px}details p{max-width:92ch;margin:14px 0}footer{margin-top:20px;font-size:12px;color:var(--sub)}table{border-collapse:collapse;font:14px Consolas,monospace;width:100%;margin:10px 0}td,th{font-weight:400;text-align:left;padding:9px 5px;border-bottom:1px solid var(--stroke)}th{color:var(--sub)}.xscroll{overflow:auto}
+@media(max-width:900px){.heading{display:block}nav{margin-top:12px;width:max-content}.pad{padding:12px}.grid{gap:12px}.metrics b{font-size:13px}.top .tag{font-size:10px}}
+@media(max-width:755px){.grid{grid-template-columns:1fr}main{width:93%}.heading{margin:16px 0}header b{font-size:17px}header .tag{font-size:11px}.metrics b{font-size:14px}.controls{padding:9px}#full{width:100%}.top{padding:10px}.more{margin-top:12px}.metrics{margin-top:12px}.links{gap:12px}.strip{gap:2px}th,td{white-space:nowrap}.xscroll{max-width:88vw}.strip button.afterGap{margin-left:10px}}
+</style></head><body><main>
+<header><b><span class="mint">✳</span> &nbsp;Comet Lab</b><span class="tag">20–21 DEC 2026 · UTC</span></header>
+<div class="bar heading"><div><h1 id="title">A second track?</h1><p id="intro">SOHO / LASCO C2 · Evidence review</p></div>
+<nav><button id="weak">Faint signal</button><button id="known">Reported comet</button></nav></div>
+<div class="grid"><section>
+<div class="top bar"><small id="clock"></small><span class="tag" id="phase"></span></div>
+<div class="scope"><canvas id="full" width="1024" height="1024" aria-label="SOHO image and selected track"></canvas></div>
+<div class="controls"><button id="play" aria-label="Play sequence">▶</button><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button><input id="slider" aria-label="Exposure" type="range" step="1" min="0"><small id="count"></small></div>
+</section>
+<aside><section class="pad"><div class="bar"><h2>Moving crop</h2><span id="decision" class="badge"></span></div>
+<canvas id="crop" width="980" height="370" aria-label="Selected motion on a local crop"></canvas>
+<div class="switches"><button id="filter" aria-pressed="true">Subtract background</button><button id="marker" aria-pressed="true">Marker</button><button id="trail" aria-pressed="true">Path</button></div>
+<div class="metrics"><div><span>Fitted x, y</span><b id="pt"></b></div><div><span id="testlabel"></span><b id="test"></b></div><div><span>Since prior frame</span><b id="gap"></b></div></div>
+<p class="note" id="about"></p>
+<a id="raw" class="note" target="_blank" rel="noopener">Open original NASA image ↗</a>
+</section>
+<section class="pad"><div class="bar"><h2 id="checkname">Frame checks</h2><small id="checks"></small></div>
+<div class="strip" id="strip"></div><p class="note" id="striptext"></p></section>
+</aside></div>
+<section class="pad more"><div class="bar"><h2 id="evidence">What the stacks show</h2><span class="tag amber">Review only</span></div>
+<img class="proof" id="example" alt="Different subsets of the C2 frames aligned along the selected fitted path"><p id="why"></p>
+<p>The ring follows a fitted curve. It can appear even when there is no visible signal. Turn off the marker, path and subtraction to inspect the source pixels. Playback uses a fixed delay. Actual gaps are shown above.</p>
+</section>
+<details open><summary>What survived the checks?</summary>
+<p><strong class="mint">The reported object.</strong> I used other image features outside the target region to align NASA's rotated ISWA display with the orientation in the SWPC version of the same SOHO frames. The fit used 1,892 matching points across 21 image pairs. Median registration residual was 0.46 pixels. Three independently measured C2 positions agree with Worachate Boonplod’s report within 2.2 pixels.</p>
+<div class="xscroll"><table><thead><tr><th>21 Dec UTC</th><th>After alignment</th><th>Reported x, y</th><th>Distance</th></tr></thead><tbody id="matches"></tbody></table></div>
+<p><strong class="amber">The weaker track.</strong> Five successive available images from 00:36 through 01:48 had nearby brightness peaks. There is a 38-minute gap after 00:48. The curve was adjusted using these images. In the next eight frames from 02:24 to 03:48, only one passed the same local check. The 19–21 December public report list had no matching second C2 entry when checked. The search cannot establish priority.</p>
+<p>With the original motion held fixed, 101 of 199 shuffled C2 runs had an off-centre peak at least as strong as the best alternative. The shorter window and adjusted motion later looked stronger than all 199 local shuffles, but those choices came from the data. That second result cannot supply a discovery probability. A further GOES-19 check did not independently confirm a second object. In that approximate search window, 95 of 199 shuffled runs gave an equal or stronger peak.</p>
+<div class="links"><a href="https://sungrazer.nrl.navy.mil/report/reportwb20261221003911">C2 report ↗</a><a href="https://sungrazer.nrl.navy.mil/report/reportwb20261220184336">CCOR-2 report ↗</a><a href="https://sungrazer.nrl.navy.mil/reports?field_report_date_value%5Bmin%5D=2026-12-19&amp;field_report_date_value%5Bmax%5D=2026-12-21&amp;items_per_page=100">Reports checked ↗</a></div>
+</details>
+<details><summary>Other candidates and rejected images</summary>
+<p>A slow point at the lower edge moved at approximately (0.208, 0.028) pixels per minute over 18 measurements. Nearby stars shared essentially the same drift of (0.208, 0.025). The narrow bright line in the other sequence is the edge of the CCOR-2 image. The circles follow the trial positions.</p>
+<img class="proof" id="slow" alt="C2 star-like motion near the edge"><img class="proof" id="edge" alt="CCOR-2 false track along a bright image boundary">
+<p>Eight CCOR-1 displays from 02:15 to 04:00 UTC on 21 December showed extensive saturation. Windows containing those frames were excluded. The thumbnails below are from 01:15, 02:30, 03:45 and 05:00.</p><img class="proof" id="bad" alt="Examples showing saturated CCOR-1 images">
+</details>
+<details><summary>Data and limitations</summary>
+<p>The survey used 100 SOHO C2 PNGs, 96 CCOR-2 JPEGs and 89 usable CCOR-1 JPEGs. Overlapping windows used nine frames to propose motion and the next three for a local brightness check. The deeper scan used 11 fit images plus four more over a grid of incoming velocities in the lower-left C2 field. The significance of any post-selected candidate depends on all searched windows and paths.</p>
+<p>The C2 series ended at 08:48 UTC. Both NOAA series ended at 10:30 UTC. For the follow-up, I used 24 CCOR-2 and 16 CCOR-1 level 1a FITS exposures on 20 December. These partly overlap the display products. A local stack around the prior CCOR-2 report shows the reported signal. Transferring the pointing to GOES used approximate sky coordinates without an orbital parallax correction. These tests cannot rule out a fainter source. All C2 evidence here uses processed images. No discovery has been submitted.</p>
+<div class="links"><a href="https://iswa.ccmc.gsfc.nasa.gov/iswa_data_tree/observation/solar/soho/lasco-c2/2026/12/">NASA ISWA ↗</a><a href="https://ccor.nrl.navy.mil/ccordata">NOAA data guide ↗</a><a href="https://sungrazer.nrl.navy.mil/form_instructions">Sungrazer guidance ↗</a></div></details>
+<footer>SOHO/LASCO consortium. SOHO is a joint ESA and NASA mission. Additional imagery from NOAA SWPC and NOAA NCEI. Local research record, 21 December 2026.</footer>
+</main>
+<script>
+const d=__DATA__,$=id=>document.getElementById(id),pressed=id=>$(id).getAttribute('aria-pressed')==='true',fmt=p=>p.map(q=>q.toFixed(1)).join(', '),assets=new Map;
+let isWeak=true,idx=8,rows=[],timer,rev=0;
+function load(src){if(!assets.has(src)){let im=new Image;im.src=src;assets.set(src,im)}return assets.get(src)}
+function elapsed(i){let f=a=>Number(a.time.slice(0,2))*60+Number(a.time.slice(-2));return i?(f(rows[i])-f(rows[i-1])+1440)%1440:0}
+function overlay(c,x,y,s,small){
+ let z=rows[idx].point;c.save();c.strokeStyle=isWeak?'#ffbb63':'#73ffe1';c.lineWidth=small?3:3;c.shadowColor='#070912';c.shadowBlur=4;
+ if(pressed('trail')){c.setLineDash([6,6]);c.beginPath();rows.forEach((a,j)=>c[j?'lineTo':'moveTo']((a.point[0]+.5-x)*s,(a.point[1]+.5-y)*s));c.stroke();c.setLineDash([])}
+ if(pressed('marker')){c.beginPath();c.arc((z[0]+.5-x)*s,(z[1]+.5-y)*s,small?39:18,0,Math.PI*2);c.stroke()}c.restore()
+}
+async function draw(){
+ let id=++rev,r=rows[idx],raw=load(r.full||d.frames[r.idx].full),im=load(r.resid);
+ await Promise.all([raw.decode(),im.decode()]);if(id!==rev)return;
+ let a=$('full').getContext('2d'),b=$('crop').getContext('2d');a.drawImage(raw,0,0);overlay(a,0,0,1,false);
+ let x=Math.round(r.point[0])-49,y=Math.round(r.point[1])-18;
+ b.imageSmoothingEnabled=false;b.fillStyle='#101720';b.fillRect(0,0,980,370);
+ b.drawImage(pressed('filter')?im:raw,x,pressed('filter')?y-640:y,98,37,0,0,980,370);overlay(b,x,y,10,true);
+}
+function update(){
+ let r=rows[idx],gap=elapsed(idx);
+ $('clock').textContent=(isWeak&&r.time>'20:00'?'20':'21')+' Dec · '+r.time+' UTC';$('phase').textContent=pressed('marker')?'Fitted position':'Source image';$('pt').textContent=fmt(r.point);
+ $('slider').value=idx;$('count').textContent=(idx+1)+' / '+rows.length;
+ $('gap').textContent=gap?gap+' min':'—';$('gap').className=gap>=30?'amber':'';
+ $('about').textContent=isWeak?(r.nearby?'A local peak is '+r.distance.toFixed(1)+' px from the fitted point. This alone cannot establish a comet.':'No peak met the local check at this time. The circle still shows the fitted path.'):(r.ref?'The measured position agrees with the Sungrazer report within '+r.dist.toFixed(2)+' pixels.':'The guide report lists three positions. This timestamp is outside those three.');
+ $('testlabel').textContent=isWeak?'Local peak':'Report distance';$('test').textContent=isWeak?(r.nearby?'Yes':'No'):(r.ref?r.dist.toFixed(2)+' px':'—');
+ $('raw').href=r.url;
+ [...$('strip').children].forEach((b,j)=>b.classList.toggle('chosen',idx===j));draw();
+}
+function choose(weak){
+ stop();isWeak=weak;rows=weak?d.weak:d.frames;idx=weak?8:2;
+ $('weak').setAttribute('aria-pressed',weak);$('known').setAttribute('aria-pressed',!weak);
+ $('title').textContent=weak?'A faint trail worth checking':'A match with a reported comet';
+ $('intro').textContent=weak?'SOHO / LASCO C2 · Unverified signal · 20–21 December':'SOHO / LASCO C2 · Kreutz group report · 21 December';
+ $('decision').textContent=weak?'Unconfirmed':'Already reported';$('decision').className='badge '+(weak?'amber':'mint');
+ $('slider').max=rows.length-1;$('strip').replaceChildren();
+ rows.forEach((r,i)=>{let b=document.createElement('button');b.title=r.time+' UTC';b.setAttribute('aria-label',b.title);if(weak?r.nearby:r.ref)b.className='lit';if(elapsed(i)>30)b.classList.add('afterGap');b.onclick=()=>{stop();idx=i;update()};$('strip').appendChild(b)});
+ $('checks').textContent=weak?'9 / 22 nearby peaks':'3 / 3 aligned';$('striptext').textContent=weak?'Green means a peak within 3.25 pixels passed a local contrast check. Extra space marks the 38-minute gap.':'Green marks observations listed in the original report. The curve was fitted using the SOHO images.';
+ $('example').src=weak?d.media.weak:d.media['stack-c2'];
+ $('why').textContent=weak?'From left to right, the first seven frames, the next seven, the remaining eight and the combined first fourteen. The fitted signal weakens in the later images. Contrast was stretched for display.':'From left to right, all 17 frames followed by two interleaved subsets. The reported object is the bright point near the centre in each view.';update()
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶';$('play').setAttribute('aria-label','Play sequence')}
+function advance(n){idx=(idx+n+rows.length)%rows.length;update()}
+$('play').onclick=()=>{if(timer)return stop();idx=0;update();$('play').textContent='Ⅱ';$('play').setAttribute('aria-label','Pause');timer=setInterval(()=>idx===rows.length-1?stop():advance(1),525)};
+$('prev').onclick=()=>{stop();advance(-1)};$('next').onclick=()=>{stop();advance(1)};$('slider').oninput=e=>{stop();idx=+e.target.value;update()};
+$('weak').onclick=()=>choose(true);$('known').onclick=()=>choose(false);
+for(let id of ['marker','trail','filter'])$(id).onclick=()=>{$(id).setAttribute('aria-pressed',!pressed(id));update()};
+for(let r of d.frames.filter(q=>q.ref)){$('matches').insertAdjacentHTML('beforeend','<tr><td>'+r.time+'</td><td>'+fmt(r.match)+'</td><td>'+r.ref.join(', ')+'</td><td>'+r.dist.toFixed(2)+' px</td></tr>')}
+$('slow').src=d.media.slow;$('edge').src=d.media.edge;$('bad').src=d.media.ccor1img;choose(true);
+</script></body></html>

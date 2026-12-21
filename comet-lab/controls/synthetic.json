@@ -1,0 +1,29 @@
+{
+  "no_injection_candidates": 7,
+  "injections": [
+    {
+      "amplitude": 30,
+      "top_error": [
+        0.102,
+        0.127
+      ],
+      "passed": true
+    },
+    {
+      "amplitude": 12,
+      "top_error": [
+        154.117,
+        157.726
+      ],
+      "passed": false
+    },
+    {
+      "amplitude": 4,
+      "top_error": [
+        154.117,
+        157.726
+      ],
+      "passed": false
+    }
+  ]
+}

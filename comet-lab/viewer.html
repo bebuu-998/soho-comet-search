@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comet Lab · SOHO blind recovery</title>
+<style>
+:root{color-scheme:dark;--bg:#090c11;--line:#27303d;--ink:#f4f6fb;--quiet:#a4afbf;--cyan:#72f1e0;--gold:#ffc274;--panel:#10151e}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.45 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}button,select{font:inherit;color:inherit;background:#151c26;border:1px solid var(--line);border-radius:8px;cursor:pointer;padding:9px 13px}button:hover,a:hover,select:hover{color:#fff;border-color:#62768f}button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}a{color:var(--cyan);text-decoration:none}button{transition:background .15s}header,.row,.controls,.brand,.toggles,.key{display:flex;align-items:center;gap:12px}header,.row{justify-content:space-between}main{width:min(1150px,94%);margin:auto}header{padding:16px 0;border-bottom:1px solid var(--line)}.brand{font-size:19px;font-weight:600;letter-spacing:-.6px}.brand svg{color:var(--cyan)}.sub{font:12px Consolas,monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--quiet)}.divider{height:20px;width:1px;background:var(--line);margin:0 4px}h1,h2,p{margin:0}h1{font-size:clamp(25px,3.5vw,36px);font-weight:600;letter-spacing:-1.4px}h2{font-size:19px;font-weight:600;letter-spacing:-.5px}p{color:var(--quiet)}.head{padding:17px 0}.head p{font-size:14px}.pill{display:inline-flex;align-items:center;gap:7px;color:var(--cyan);font-size:13px}.pill:before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%}.fail{color:var(--gold)!important}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(355px,.8fr);gap:22px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}.scope{position:relative;background:#030509;display:flex;justify-content:center}#full{display:block;width:min(100%, max(435px,calc(100vh - 287px)));height:auto;aspect-ratio:1;touch-action:manipulation}.controls{padding:13px 14px;gap:8px;background:#10151e}.controls button{height:38px;padding:0;width:36px;display:grid;place-items:center;font-size:18px}.controls button:first-child{width:43px;background:var(--cyan);color:#091416;font-size:15px}.controls small{color:var(--quiet);white-space:nowrap;font:13px Consolas,monospace}input[type=range]{width:100%;min-width:50px;accent-color:var(--cyan);cursor:pointer}#phase{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--cyan)}.fieldtop{padding:11px 15px;font:13px Consolas,monospace}.pad{padding:18px 20px}.stack{display:grid;gap:14px}.detail{margin:14px 0 0;overflow:hidden;border-radius:7px;background:#060912}#crop{width:100%;display:block;aspect-ratio:2.4;object-fit:fill}.toggles{gap:8px;flex-wrap:wrap;margin-top:12px}.toggles button{display:flex;align-items:center;gap:7px;padding:6px 10px;background:none;color:var(--quiet);font-size:13px}.toggles button[aria-pressed=true]{background:#1b2430;color:#fff}.toggles button[aria-pressed=false]{opacity:.58;text-decoration:line-through}.ring{width:12px;height:12px;border:2px solid var(--cyan);border-radius:100%}.plus{font:bold 18px/10px monospace;color:var(--gold)}.metrics{display:grid;grid-template-columns:1.15fr 1fr .7fr;gap:6px;margin-top:16px}.metrics div{display:grid;gap:3px}.metrics label{font-size:12px;color:var(--quiet)}.metrics b{font:16px Consolas,monospace;letter-spacing:-.45px}.mint{color:var(--cyan)}.amber{color:var(--gold)}.description{margin-top:12px;min-height:36px;font-size:13px}.nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.nav button{padding:8px 11px;white-space:nowrap;font-size:14px;background:#0f151e}.nav button[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan);background:#13272a}.nav button span{margin-left:5px}.desc{font-size:13px;margin-top:7px}.small{font-size:13px;color:var(--quiet)}.runs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}.runs button{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:9px 10px;font-size:13px}.runs button[aria-pressed=true]{border-color:var(--cyan);background:#152f35}.runs button span{font-size:12px}.tablewrap{overflow:auto;margin-top:14px}table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap;font:14px/1.4 Consolas,monospace}td,th{border-top:1px solid var(--line);padding:10px 10px}th{font:12px "Segoe UI",sans-serif;letter-spacing:.45px;color:var(--quiet);text-transform:uppercase}tbody tr{cursor:pointer}tbody tr:hover{background:#1a2431}tbody tr.active{background:#102e30;color:#caffe9}details{margin:18px 0 0}summary{cursor:pointer;font-weight:600}details p{margin-top:13px;font-size:14px;max-width:88ch}footer{padding:20px 0 28px;display:flex;gap:18px;flex-wrap:wrap;color:var(--quiet);font-size:13px}#source{margin-right:auto}.mobile{display:none}#contrast{padding:5px 9px;font-size:12px}.status{font-size:13px;margin-top:12px}.note{font-size:13px;color:var(--quiet)}#contrast[aria-pressed=true]{background:#1f3838;color:var(--cyan)}
+@media(min-width:1000px) and (max-height:825px){main{width:min(1050px,94%)}.grid{grid-template-columns:minmax(0,1.05fr) minmax(375px,.92fr);gap:16px}.pad{padding:14px 16px}.desk{display:none}.head{padding:12px 0}.stack{gap:10px}.metrics{margin-top:11px}.detail{margin-top:10px}.toggles{margin-top:9px}.runs{margin-top:8px}.description{margin-top:8px}.controls{padding:10px 14px}.runs button{padding:7px 9px}.head h1{font-size:29px}}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr) minmax(334px,1fr);gap:13px}.pad{padding:12px}.runs{grid-template-columns:repeat(2,1fr)}.metrics b{font-size:14px}.desk{display:none}.metrics{gap:4px}.metrics label{font-size:11px}}
+@media(max-width:755px){.grid{grid-template-columns:1fr}header{padding:12px 0}.head{padding:14px 0}.sub,.divider,.nav,.desk{display:none}.mobile{display:block;max-width:44%;font-size:13px}.runs{grid-template-columns:repeat(3,1fr)}.runs button{font-size:12px}#full{width:100%}.fieldtop{font-size:12px}.brand{font-size:17px}.pad{padding:14px}.metrics b{font-size:14px}.head p{font-size:13px}.toggles{gap:5px}.toggles button{padding:7px}#status{font-size:12px}.row{gap:5px}.tablewrap{margin:12px -8px 0}th,td{padding:9px 7px}.controls{padding:10px}.description{min-height:0}.metrics{grid-template-columns:1.1fr 1fr .8fr}.runs button{padding:8px}.stack{gap:12px}}
+#version{font-size:13px;padding:7px 9px;max-width:185px}.vrow{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}.vrow h2{font-size:16px}.runs button{padding:7px 8px}.runs{margin-top:6px}.desc{margin-top:6px}#scopeNote{margin:0 0 14px;color:var(--gold);font-size:14px}#scopeNote[hidden]{display:none}
+@media(max-width:440px){.vrow h2{font-size:14px}#version{font-size:12px;max-width:145px}.runs button{font-size:11px}.metrics b{font-size:13px}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg width="34" height="30" viewBox="0 0 36 32" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 17L19 3M15 27L32 10M13 17L28 3"/><circle cx="9" cy="23" r="5"/></g></svg>Comet Lab <span class="divider"></span><span class="sub">SOHO / LASCO</span></div><div class="row"><span class="small desk">Known comets · 6 trials</span><button id="save">↓&nbsp; Export CSV</button></div></header>
+<div class="row head"><div><div class="row" style="justify-content:flex-start;gap:15px"><h1 id="title">SOHO</h1><span class="pill" id="status"></span></div><p id="info"></p></div><select id="mobile" class="mobile" aria-label="Choose a comet"></select><div class="nav"><button id="first">View first image</button><button id="jump">Jump to forecast →</button></div></div>
+<p id="scopeNote" hidden>This version was tuned after opening the answer sheets. It reuses the same images and is a follow-up check.</p><div class="grid">
+<section class="panel">
+<div class="row fieldtop"><span id="clock"></span><span id="phase"></span></div>
+<div class="scope"><canvas id="full" width="1024" height="1024" aria-label="Original SOHO exposure with optional position overlays"></canvas></div>
+<div class="controls"><button id="play" aria-label="Play sequence">▶</button><button aria-label="Previous frame" id="prev">‹</button><button id="next" aria-label="Next frame">›</button><input id="slider" type="range" min="0" step="1" aria-label="Frame"><small id="count"></small></div>
+</section>
+<aside class="stack">
+<section class="panel pad"><div class="row"><h2>Position check</h2><button id="contrast" aria-pressed="true">Boost contrast</button></div>
+<div class="detail"><canvas id="crop" width="960" height="400" aria-label="Magnified view around the published position"></canvas></div>
+<div class="toggles"><button aria-pressed="true" id="showPred"><span class="ring"></span>Prediction</button><button aria-pressed="true" id="showKey"><span class="plus">+</span>Reference</button><button aria-pressed="true" id="trail">↗ &nbsp;Track</button></div>
+<div class="metrics"><div><label id="pLabel">Predicted (x, y)</label><b class="mint" id="pred"></b></div><div><label>Sungrazer (x, y)</label><b id="truth" class="amber"></b></div><div><label>Distance</label><b id="err"></b></div></div>
+<p id="describe" class="description"></p>
+</section>
+<section class="panel pad"><div class="vrow"><select id="version" aria-label="Trial version"><option value="blind">Blind recovery</option><option value="retest">Tuned follow-up</option></select><span id="total" class="small"></span></div><div class="runs" id="runs"></div><p class="desc" id="note"></p></section>
+</aside>
+</div>
+<section class="panel pad" style="margin-top:18px"><div class="row"><h2>Frame log</h2><button class="small" id="more">Show all frames</button></div><div class="tablewrap">
+<table><thead><tr><th>UTC · min</th><th>Phase</th><th>Model (x, y)</th><th>Guide (x, y)</th><th>Distance</th><th>Peak within 5 px</th></tr></thead><tbody id="log"></tbody></table></div>
+</section>
+<details class="panel pad"><summary>What was tested?</summary>
+<p>The detector received anonymous 1024 × 1024 practice GIFs and elapsed minutes. It subtracted the median sky of the fitting images, measured small bright features, proposed motions across the whole usable field, rejected much of the stellar drift and combined aligned brightness along each candidate path. Its top path was frozen before the answer sheets were opened. No manual click selected a target. This file replays those stored results offline.</p>
+<p>Only the reserved frames are forecasts. Passing requires an agreement within 5 pixels at three or more fitting times and two or more reserved times, covering at least half of the reference positions in each part, plus independent peak checks on at least two reserved images. This is our test tolerance. The practice coordinates themselves are approximate and their origin is at upper left. A nearby bright patch can be a different object.</p>
+<p>The first three practice sequences (1312, 1561, 1469) helped refine rejection of stars before opening any keys. The other three used that detector unchanged. The scorer compares the top track only. Shuffling the fitting frames once per case still produced candidates, but none of the six top tracks recovered the reference. A small test on known examples cannot measure the chance of finding a new comet.</p>
+<p>The large image uses the original, unmodified GIF with removable overlays. The detail view is centred on the supplied position for inspection, after scoring. Its contrast option stretches brightness locally for display. Playback advances one frame at a time and uses equal screen time for unequal intervals. All plotted positions are in the original pixel grid. Select a frame or use ← and →. Space starts or pauses playback.</p>
+<p id="lock" style="overflow-wrap:anywhere"></p>
+</details>
+<footer><a id="source" target="_blank" rel="noopener">Original practice ZIP ↗</a><a href="https://sungrazer.nrl.navy.mil/soho_guide" target="_blank" rel="noopener">Sungrazer Project guide ↗</a><span>LASCO data courtesy of SOHO/LASCO consortium. SOHO is a project of international cooperation between ESA and NASA.</span></footer>
+</main><script>
+const blind=__BATCHES__,retest=__FOLLOWUP__;
+for(let s of retest){const a=blind.find(v=>v.code===s.code);s.camera=a.camera;s.rows.forEach((r,i)=>r.image=a.rows[i].image)}
+let sets=blind;
+const $=id=>document.getElementById(id),on=id=>$(id).getAttribute('aria-pressed')==='true',f=(x,n=2)=>Number(x).toFixed(n),xy=(p,n)=>p?p.map(x=>f(x,n)).join(', '):'—';
+let current,idx=0,timer=null,expanded=false,images=[],epoch=0;
+const notes={A:'All three forecasts matched. Two of the three also passed the image peak check.',B:'The top track missed. Only five images were available to fit motion.',C:'The first two positions fall over the timestamp mask. Six usable detections supported this fit.',D:'A different moving signal passed the peak check. Its position disagreed with the comet’s reference track.',E:'The track leaves the picture. It fails both the reference and image checks.',F:'All three forecasts were within one pixel of the guide. Two passed the separate image peak check.'};
+function select(code){
+ stop();current=sets.find(s=>s.code===code);idx=current.n;expanded=false;
+ $('title').textContent=current.name;$('mobile').value=code;$('status').textContent=current.passed?'Recovered':'Missed';$('status').className='pill'+(current.passed?'':' fail');
+ $('info').textContent='LASCO '+current.camera+'  ·  '+current.n+' fit frames  +  '+(current.total-current.n)+' held out';
+ $('source').href=current.source;$('note').textContent=sets===blind?notes[code]:({B:'The fit found the comet. Its two forecasts missed by over 16 pixels.',D:'Another moving source won the ranking again. The reference check failed.',E:'Masking the support strut and adjusting sensitivity helped recover this faint comet.'}[code]||'The revised detector passed again on this known example.');$('lock').textContent=(sets===blind?'Frozen forecast':'Tuned run')+' · SHA-256 '+current.sha256;
+ $('slider').max=current.total-1;
+ for(let b of $('runs').children)b.setAttribute('aria-pressed',b.dataset.code===code);
+ let e=++epoch;
+ images=current.rows.map((r,k)=>{let im=new Image;im.onload=()=>{if(e===epoch&&idx===k)draw()};im.src=r.image;return im});
+ update();
+}
+function overlays(ctx,scale,offsetX,offsetY,small){
+ let r=current.rows[idx],p=([x,y])=>[(x+.5-offsetX)*scale,(y+.5-offsetY)*scale];
+ ctx.save();ctx.lineWidth=small?3.3:3;ctx.shadowColor='black';ctx.shadowBlur=3;
+ if(on('trail')){
+  ctx.strokeStyle='#74f1df';ctx.setLineDash(small?[9,8]:[5,5]);ctx.lineWidth=small?2:2.6;
+  ctx.beginPath();current.rows.forEach((a,i)=>{if(a.predicted)ctx[i?'lineTo':'moveTo'](...p(a.predicted))});ctx.stroke();ctx.setLineDash([]);ctx.lineWidth=small?3.3:3;
+ }
+ if(on('showPred')&&r.predicted){let [x,y]=p(r.predicted);ctx.strokeStyle='#70ffdf';ctx.beginPath();ctx.arc(x,y,small?32:19,0,Math.PI*2);ctx.stroke()}
+ if(on('showKey')&&r.reference){
+ let [x,y]=p(r.reference);ctx.strokeStyle='#ffc064';ctx.beginPath();
+ let a=small?13:5,b=small?22:12;for(let i of [-1,1]){ctx.moveTo(x+i*a,y);ctx.lineTo(x+i*b,y);ctx.moveTo(x,y+i*a);ctx.lineTo(x,y+i*b)}ctx.stroke()}
+ ctx.restore();
+}
+function draw(){
+ let img=images[idx],r=current.rows[idx],a=$('full').getContext('2d'),b=$('crop').getContext('2d',{willReadFrequently:true});
+ a.clearRect(0,0,1024,1024);b.clearRect(0,0,960,400);
+ if(!img||!img.complete||!img.naturalWidth)return;
+ a.drawImage(img,0,0);overlays(a,1,0,0,false);
+ let [x,y]=r.reference||r.predicted||[512,512],x0=Math.max(0,Math.min(x-60,904)),y0=Math.max(0,Math.min(y-25,974));
+ let tmp=document.createElement('canvas');tmp.width=120;tmp.height=50;let z=tmp.getContext('2d');z.drawImage(img,x0,y0,120,50,0,0,120,50);
+ if(on('contrast')){
+ let px=z.getImageData(0,0,120,50),v=px.data,vals=[];for(let i=0;i<v.length;i+=4)vals.push(v[i]+v[i+1]+v[i+2]);
+ let sorted=[...vals].sort((a,b)=>a-b),lo=sorted[400],range=Math.max(60,sorted[5980]-lo);
+ for(let i=0;i<vals.length;i++){let s=Math.max(0,(vals[i]-lo)/range);v[4*i]=9+225*s;v[4*i+1]=17+227*s;v[4*i+2]=28+225*s}z.putImageData(px,0,0)}
+ b.imageSmoothingEnabled=false;b.drawImage(tmp,0,0,960,400);overlays(b,8,x0,y0,true);
+}
+function log(){
+ $('more').textContent=expanded?'Forecasts only':'Show all frames';
+ let tab=$('log');tab.replaceChildren();
+ current.rows.forEach((r,i)=>{
+ if(!expanded&&i<current.n)return;
+ let tr=document.createElement('tr');if(i===idx)tr.className='active';
+ [r.utc,r.phase,xy(r.predicted,2),xy(r.reference,0),r.error==null?'—':f(r.error)+' px',r.hit?'Yes':'No'].forEach((x,k)=>{let c=document.createElement('td');c.textContent=x;if(k===4)c.className=r.error<=5?'mint':'amber';tr.appendChild(c)});
+ tr.onclick=()=>{stop();idx=i;update()};tab.appendChild(tr)
+ })
+}
+function update(){
+ let r=current.rows[idx];$('clock').textContent=r.utc+' UTC';$('phase').textContent=idx<current.n?'Fit image':'Held out · '+(idx+1-current.n)+' / '+(current.total-current.n);
+ $('count').textContent=(idx+1)+' / '+current.total;$('slider').value=idx;$('pred').textContent=xy(r.predicted,1);$('pLabel').textContent=idx<current.n?'Fitted (x, y)':'Predicted (x, y)';$('truth').textContent=xy(r.reference,0);$('err').textContent=r.error==null?'—':f(r.error)+' px';
+ $('describe').textContent=(idx<current.n?'This frame was available to the detector. ':r.error<=5?'The forecast is within 5 pixels of the guide. ':'The forecast missed the guide position. ')+(r.hit?'A bright peak also passed the local check.':'No local peak passed the full check.');
+ draw();log();
+}
+function step(n){idx=(idx+n+current.total)%current.total;update()}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶';$('play').setAttribute('aria-label','Play sequence')}
+function play(){if(timer)return stop();idx=0;update();$('play').textContent='Ⅱ';$('play').setAttribute('aria-label','Pause');timer=setInterval(()=>{if(idx>=current.total-1)return stop();step(1)},680)}
+$('play').onclick=play;$('next').onclick=()=>{stop();step(1)};$('prev').onclick=()=>{stop();step(-1)};
+$('slider').oninput=e=>{stop();idx=+e.target.value;update()};$('jump').onclick=()=>{stop();idx=current.n;update()};$('first').onclick=()=>{stop();idx=0;update()};
+$('more').onclick=()=>{expanded=!expanded;log()};
+for(let id of ['showKey','showPred','trail','contrast'])$(id).onclick=()=>{$(id).setAttribute('aria-pressed',!on(id));draw()};
+function choices(){
+$('runs').replaceChildren();$('mobile').replaceChildren();
+for(let s of [...sets].sort((a,b)=>Number(b.passed)-Number(a.passed)||a.name.localeCompare(b.name))){
+ let b=document.createElement('button');b.dataset.code=s.code;b.innerHTML=s.name+' <span class="'+(s.passed?'mint':'amber')+'">'+(s.passed?'✓':'×')+'</span>';b.onclick=()=>select(s.code);$('runs').appendChild(b);
+ $('mobile').add(new Option(s.name,s.code))
+}
+$('total').textContent=sets.filter(s=>s.passed).length+' / '+sets.length+' passed';$('mobile').onchange=e=>select(e.target.value);
+}
+choices();$('version').onchange=e=>{sets=e.target.value==='blind'?blind:retest;$('scopeNote').hidden=sets===blind;choices();select(current.code)};
+document.addEventListener('keydown',e=>{if(['SELECT','INPUT'].includes(document.activeElement.tagName))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();stop();step(e.key==='ArrowRight'?1:-1)}if(e.code==='Space'&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();play()}});
+$('save').onclick=()=>{let rows=['comet,UTC,phase,pred_x,pred_y,guide_x,guide_y,error_px,peak_check'];for(let s of sets)for(let r of s.rows)rows.push([s.name,r.utc,r.phase,...(r.predicted||['','']),...(r.reference||['','']),r.error==null?'':f(r.error,5),r.hit].join(','));let a=document.createElement('a');a.download=sets===blind?'SOHO-blind.csv':'SOHO-tuned.csv';a.href=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+select('F');
+</script></body></html>

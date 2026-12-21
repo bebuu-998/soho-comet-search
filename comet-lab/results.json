@@ -1,0 +1,1442 @@
+[
+  {
+    "code": "A",
+    "name": "SOHO-1312",
+    "source": "https://sungrazer.nrl.navy.mil/sites/sungrazer/files/images/sets/soho1312.zip",
+    "archive_count": 17,
+    "recovered": true,
+    "forecast_pass": true,
+    "image_hits": 2,
+    "passed": true,
+    "n": 9,
+    "total": 12,
+    "rows": [
+      {
+        "utc": "2007-05-22 04:48",
+        "phase": "fit",
+        "predicted": [
+          632.6606,
+          1009.9247
+        ],
+        "reference": [
+          632,
+          1011
+        ],
+        "error": 1.2620073098045015,
+        "nearby": [
+          635.849,
+          1006.463
+        ],
+        "contrast": 4.884,
+        "hit": true,
+        "file": "soho1312/full_soho1312_070522_0448.gif"
+      },
+      {
+        "utc": "2007-05-22 05:00",
+        "phase": "fit",
+        "predicted": [
+          635.1047,
+          1002.3528
+        ],
+        "reference": [
+          635,
+          1003
+        ],
+        "error": 0.6556141624461701,
+        "nearby": [
+          635.198,
+          1001.836
+        ],
+        "contrast": 2.766,
+        "hit": false,
+        "file": "soho1312/full_soho1312_070522_0500.gif"
+      },
+      {
+        "utc": "2007-05-22 05:12",
+        "phase": "fit",
+        "predicted": [
+          637.5488,
+          994.7809
+        ],
+        "reference": [
+          637,
+          996
+        ],
+        "error": 1.3369316549472878,
+        "nearby": [
+          636.843,
+          994.479
+        ],
+        "contrast": 3.586,
+        "hit": true,
+        "file": "soho1312/full_soho1312_070522_0512.gif"
+      },
+      {
+        "utc": "2007-05-22 05:24",
+        "phase": "fit",
+        "predicted": [
+          639.993,
+          987.2089
+        ],
+        "reference": [
+          640,
+          989
+        ],
+        "error": 1.7911136786927013,
+        "nearby": null,
+        "contrast": 2.153,
+        "hit": false,
+        "file": "soho1312/full_soho1312_070522_0524.gif"
+      },
+      {
+        "utc": "2007-05-22 05:36",
+        "phase": "fit",
+        "predicted": [
+          642.4371,
+          979.637
+        ],
+        "reference": [
+          643,
+          981
+        ],
+        "error": 1.4746611170028756,
+        "nearby": [
+          642.314,
+          979.736
+        ],
+        "contrast": 5.637,
+        "hit": true,
+        "file": "soho1312/full_soho1312_070522_0536.gif"
+      },
+      {
+        "utc": "2007-05-22 05:48",
+        "phase": "fit",
+        "predicted": [
+          644.8812,
+          972.0651
+        ],
+        "reference": [
+          646,
+          973
+        ],
+        "error": 1.4579956961527238,
+        "nearby": [
+          644.883,
+          972.93
+        ],
+        "contrast": 4.556,
+        "hit": true,
+        "file": "soho1312/full_soho1312_070522_0548.gif"
+      },
+      {
+        "utc": "2007-05-22 06:00",
+        "phase": "fit",
+        "predicted": [
+          647.3254,
+          964.4931
+        ],
+        "reference": [
+          647,
+          966
+        ],
+        "error": 1.5416331502662635,
+        "nearby": [
+          646.774,
+          964.586
+        ],
+        "contrast": 4.376,
+        "hit": true,
+        "file": "soho1312/full_soho1312_070522_0600.gif"
+      },
+      {
+        "utc": "2007-05-22 06:12",
+        "phase": "fit",
+        "predicted": [
+          649.7695,
+          956.9212
+        ],
+        "reference": [
+          650,
+          958
+        ],
+        "error": 1.1031498946199494,
+        "nearby": [
+          650.173,
+          956.942
+        ],
+        "contrast": 4.217,
+        "hit": true,
+        "file": "soho1312/full_soho1312_070522_0612.gif"
+      },
+      {
+        "utc": "2007-05-22 06:24",
+        "phase": "fit",
+        "predicted": [
+          652.2136,
+          949.3493
+        ],
+        "reference": [
+          652,
+          950
+        ],
+        "error": 0.6848616283601058,
+        "nearby": [
+          652.499,
+          948.812
+        ],
+        "contrast": 6.911,
+        "hit": true,
+        "file": "soho1312/full_soho1312_070522_0624.gif"
+      },
+      {
+        "utc": "2007-05-22 06:36",
+        "phase": "forecast",
+        "predicted": [
+          654.6578,
+          941.7774
+        ],
+        "reference": [
+          655,
+          942
+        ],
+        "error": 0.4082298372241526,
+        "nearby": [
+          656.01,
+          941.306
+        ],
+        "contrast": 4.522,
+        "hit": true,
+        "file": "soho1312/full_soho1312_070522_0636.gif"
+      },
+      {
+        "utc": "2007-05-22 06:48",
+        "phase": "forecast",
+        "predicted": [
+          657.1019,
+          934.2054
+        ],
+        "reference": [
+          658,
+          935
+        ],
+        "error": 1.199155023339315,
+        "nearby": [
+          657.845,
+          934.386
+        ],
+        "contrast": 4.333,
+        "hit": true,
+        "file": "soho1312/full_soho1312_070522_0648.gif"
+      },
+      {
+        "utc": "2007-05-22 07:00",
+        "phase": "forecast",
+        "predicted": [
+          659.546,
+          926.6335
+        ],
+        "reference": [
+          660,
+          927
+        ],
+        "error": 0.5834708647395652,
+        "nearby": [
+          660.373,
+          925.943
+        ],
+        "contrast": 2.842,
+        "hit": false,
+        "file": "soho1312/full_soho1312_070522_0700.gif"
+      }
+    ],
+    "tested": 314734,
+    "sha256": "4e1555b662cc476503acf550036b61de8dd037312e97ed2da879dc115ee2f94e",
+    "candidates": 2,
+    "score": 5.61221,
+    "rms": 0.6039,
+    "velocity": [
+      0.2036778104505758,
+      -0.6309941832180364
+    ],
+    "shuffled_fit_hits": 0,
+    "shuffled_tracks": 1
+  },
+  {
+    "code": "B",
+    "name": "SOHO-1561",
+    "source": "https://sungrazer.nrl.navy.mil/sites/sungrazer/files/images/sets/soho1561.zip",
+    "archive_count": 7,
+    "recovered": false,
+    "forecast_pass": false,
+    "image_hits": 0,
+    "passed": false,
+    "n": 5,
+    "total": 7,
+    "rows": [
+      {
+        "utc": "2008-11-06 07:54",
+        "phase": "fit",
+        "predicted": [
+          181.3726,
+          816.7563
+        ],
+        "reference": [
+          689,
+          1017
+        ],
+        "error": 545.6950765953912,
+        "nearby": [
+          181.944,
+          815.744
+        ],
+        "contrast": 5.396,
+        "hit": true,
+        "file": "soho1561/full_soho1561_081106_0754.gif"
+      },
+      {
+        "utc": "2008-11-06 08:06",
+        "phase": "fit",
+        "predicted": [
+          200.0795,
+          828.7641
+        ],
+        "reference": [
+          682,
+          1007
+        ],
+        "error": 513.824293284251,
+        "nearby": [
+          199.712,
+          830.369
+        ],
+        "contrast": 8.583,
+        "hit": true,
+        "file": "soho1561/full_soho1561_081106_0806.gif"
+      },
+      {
+        "utc": "2008-11-06 08:30",
+        "phase": "fit",
+        "predicted": [
+          237.4934,
+          852.7796
+        ],
+        "reference": [
+          667,
+          986
+        ],
+        "error": 449.69277781583287,
+        "nearby": [
+          237.044,
+          852.449
+        ],
+        "contrast": 3.7,
+        "hit": true,
+        "file": "soho1561/full_soho1561_081106_0830.gif"
+      },
+      {
+        "utc": "2008-11-06 08:54",
+        "phase": "fit",
+        "predicted": [
+          274.9072,
+          876.7952
+        ],
+        "reference": [
+          653,
+          958
+        ],
+        "error": 386.7148625988921,
+        "nearby": [
+          274.664,
+          875.835
+        ],
+        "contrast": 8.993,
+        "hit": true,
+        "file": "soho1561/full_soho1561_081106_0854.gif"
+      },
+      {
+        "utc": "2008-11-06 09:06",
+        "phase": "fit",
+        "predicted": [
+          293.6141,
+          888.803
+        ],
+        "reference": [
+          646,
+          947
+        ],
+        "error": 357.1592268552081,
+        "nearby": [
+          294.103,
+          889.501
+        ],
+        "contrast": 9.66,
+        "hit": true,
+        "file": "soho1561/full_soho1561_081106_0906.gif"
+      },
+      {
+        "utc": "2008-11-06 09:54",
+        "phase": "forecast",
+        "predicted": [
+          368.4418,
+          936.8341
+        ],
+        "reference": [
+          633,
+          919
+        ],
+        "error": 265.15862480796284,
+        "nearby": null,
+        "contrast": 1.643,
+        "hit": false,
+        "file": "soho1561/full_soho1561_081106_0954.gif"
+      },
+      {
+        "utc": "2008-11-06 10:06",
+        "phase": "forecast",
+        "predicted": [
+          387.1487,
+          948.8418
+        ],
+        "reference": [
+          628,
+          910
+        ],
+        "error": 243.96318193311464,
+        "nearby": [
+          384.036,
+          951.05
+        ],
+        "contrast": 2.717,
+        "hit": false,
+        "file": "soho1561/full_soho1561_081106_1006.gif"
+      }
+    ],
+    "tested": 115277,
+    "sha256": "7376465982a7c3f29c8efa5cb6d76e0b0b4aaee680e830ab4d2d5eb2d334a59b",
+    "candidates": 10,
+    "score": 9.07799,
+    "rms": 1.1028,
+    "velocity": [
+      1.5589100105139262,
+      1.0006478974858026
+    ],
+    "shuffled_fit_hits": 0,
+    "shuffled_tracks": 10
+  },
+  {
+    "code": "C",
+    "name": "SOHO-1469",
+    "source": "https://sungrazer.nrl.navy.mil/sites/sungrazer/files/images/sets/soho1469.zip",
+    "archive_count": 11,
+    "recovered": true,
+    "forecast_pass": true,
+    "image_hits": 3,
+    "passed": true,
+    "n": 8,
+    "total": 11,
+    "rows": [
+      {
+        "utc": "2008-05-12 00:30",
+        "phase": "fit",
+        "predicted": [
+          437.3674,
+          1014.806
+        ],
+        "reference": [
+          438,
+          1012
+        ],
+        "error": 2.876424648761072,
+        "nearby": null,
+        "contrast": 0.0,
+        "hit": false,
+        "file": "soho1469/full_soho1469_080512_0030.gif"
+      },
+      {
+        "utc": "2008-05-12 00:54",
+        "phase": "fit",
+        "predicted": [
+          447.3256,
+          996.379
+        ],
+        "reference": [
+          447,
+          996
+        ],
+        "error": 0.49965624183034085,
+        "nearby": null,
+        "contrast": 0.0,
+        "hit": false,
+        "file": "soho1469/full_soho1469_080512_0054.gif"
+      },
+      {
+        "utc": "2008-05-12 01:31",
+        "phase": "fit",
+        "predicted": [
+          462.678,
+          967.9707
+        ],
+        "reference": [
+          463,
+          968
+        ],
+        "error": 0.32333031098244375,
+        "nearby": [
+          462.752,
+          967.452
+        ],
+        "contrast": 19.784,
+        "hit": true,
+        "file": "soho1469/full_soho1469_080512_0131.gif"
+      },
+      {
+        "utc": "2008-05-12 01:54",
+        "phase": "fit",
+        "predicted": [
+          472.2213,
+          950.3115
+        ],
+        "reference": [
+          472,
+          951
+        ],
+        "error": 0.7231914960782938,
+        "nearby": [
+          472.108,
+          950.533
+        ],
+        "contrast": 16.456,
+        "hit": true,
+        "file": "soho1469/full_soho1469_080512_0154.gif"
+      },
+      {
+        "utc": "2008-05-12 02:06",
+        "phase": "fit",
+        "predicted": [
+          477.2005,
+          941.098
+        ],
+        "reference": [
+          477,
+          942
+        ],
+        "error": 0.9240152866701229,
+        "nearby": [
+          477.161,
+          941.499
+        ],
+        "contrast": 13.761,
+        "hit": true,
+        "file": "soho1469/full_soho1469_080512_0206.gif"
+      },
+      {
+        "utc": "2008-05-12 02:30",
+        "phase": "fit",
+        "predicted": [
+          487.1588,
+          922.671
+        ],
+        "reference": [
+          487,
+          924
+        ],
+        "error": 1.3384537496678266,
+        "nearby": [
+          487.208,
+          923.001
+        ],
+        "contrast": 12.202,
+        "hit": true,
+        "file": "soho1469/full_soho1469_080512_0230.gif"
+      },
+      {
+        "utc": "2008-05-12 02:54",
+        "phase": "fit",
+        "predicted": [
+          497.117,
+          904.244
+        ],
+        "reference": [
+          497,
+          905
+        ],
+        "error": 0.764999999999975,
+        "nearby": [
+          497.253,
+          904.024
+        ],
+        "contrast": 8.782,
+        "hit": true,
+        "file": "soho1469/full_soho1469_080512_0254.gif"
+      },
+      {
+        "utc": "2008-05-12 03:06",
+        "phase": "fit",
+        "predicted": [
+          502.0962,
+          895.0305
+        ],
+        "reference": [
+          502,
+          895
+        ],
+        "error": 0.1009192251258381,
+        "nearby": [
+          501.988,
+          894.817
+        ],
+        "contrast": 6.687,
+        "hit": true,
+        "file": "soho1469/full_soho1469_080512_0306.gif"
+      },
+      {
+        "utc": "2008-05-12 03:30",
+        "phase": "forecast",
+        "predicted": [
+          512.0544,
+          876.6035
+        ],
+        "reference": [
+          512,
+          877
+        ],
+        "error": 0.4002144550112552,
+        "nearby": [
+          512.739,
+          873.948
+        ],
+        "contrast": 4.522,
+        "hit": true,
+        "file": "soho1469/full_soho1469_080512_0330.gif"
+      },
+      {
+        "utc": "2008-05-12 03:54",
+        "phase": "forecast",
+        "predicted": [
+          522.0127,
+          858.1765
+        ],
+        "reference": [
+          522,
+          855
+        ],
+        "error": 3.176525387904244,
+        "nearby": [
+          522.084,
+          854.804
+        ],
+        "contrast": 3.576,
+        "hit": true,
+        "file": "soho1469/full_soho1469_080512_0354.gif"
+      },
+      {
+        "utc": "2008-05-12 04:06",
+        "phase": "forecast",
+        "predicted": [
+          526.9919,
+          848.963
+        ],
+        "reference": [
+          528,
+          846
+        ],
+        "error": 3.129797854494731,
+        "nearby": [
+          527.821,
+          844.719
+        ],
+        "contrast": 4.175,
+        "hit": true,
+        "file": "soho1469/full_soho1469_080512_0406.gif"
+      }
+    ],
+    "tested": 790225,
+    "sha256": "015ec5fabbe1a47adf2761e64a53d84b50729bf1df17ec0c2075903ff4f1c029",
+    "candidates": 10,
+    "score": 12.86819,
+    "rms": 0.3497,
+    "velocity": [
+      0.41492826639657676,
+      -0.7677917641971496
+    ],
+    "shuffled_fit_hits": 0,
+    "shuffled_tracks": 10
+  },
+  {
+    "code": "D",
+    "name": "SOHO-1510",
+    "source": "https://sungrazer.nrl.navy.mil/sites/sungrazer/files/images/sets/soho1510.zip",
+    "archive_count": 16,
+    "recovered": false,
+    "forecast_pass": false,
+    "image_hits": 3,
+    "passed": false,
+    "n": 9,
+    "total": 12,
+    "rows": [
+      {
+        "utc": "2008-07-08 07:42",
+        "phase": "fit",
+        "predicted": [
+          688.1881,
+          694.981
+        ],
+        "reference": [
+          665,
+          667
+        ],
+        "error": 36.34039546578983,
+        "nearby": [
+          688.026,
+          694.89
+        ],
+        "contrast": 15.081,
+        "hit": true,
+        "file": "soho1510/full_soho1510_080708_0742.gif"
+      },
+      {
+        "utc": "2008-07-08 08:18",
+        "phase": "fit",
+        "predicted": [
+          686.1134,
+          691.484
+        ],
+        "reference": [
+          662,
+          664
+        ],
+        "error": 36.5626355116805,
+        "nearby": [
+          686.135,
+          691.496
+        ],
+        "contrast": 13.736,
+        "hit": true,
+        "file": "soho1510/full_soho1510_080708_0818.gif"
+      },
+      {
+        "utc": "2008-07-08 08:42",
+        "phase": "fit",
+        "predicted": [
+          684.7303,
+          689.1527
+        ],
+        "reference": [
+          661,
+          661
+        ],
+        "error": 36.81985409232364,
+        "nearby": [
+          684.722,
+          689.125
+        ],
+        "contrast": 15.963,
+        "hit": true,
+        "file": "soho1510/full_soho1510_080708_0842.gif"
+      },
+      {
+        "utc": "2008-07-08 09:18",
+        "phase": "fit",
+        "predicted": [
+          682.6556,
+          685.6557
+        ],
+        "reference": [
+          658,
+          657
+        ],
+        "error": 37.80274796691378,
+        "nearby": [
+          682.773,
+          685.724
+        ],
+        "contrast": 14.807,
+        "hit": true,
+        "file": "soho1510/full_soho1510_080708_0918.gif"
+      },
+      {
+        "utc": "2008-07-08 09:42",
+        "phase": "fit",
+        "predicted": [
+          681.2725,
+          683.3244
+        ],
+        "reference": [
+          657,
+          654
+        ],
+        "error": 38.066713695957525,
+        "nearby": [
+          681.335,
+          683.417
+        ],
+        "contrast": 13.867,
+        "hit": true,
+        "file": "soho1510/full_soho1510_080708_0942.gif"
+      },
+      {
+        "utc": "2008-07-08 10:19",
+        "phase": "fit",
+        "predicted": [
+          679.1402,
+          679.7303
+        ],
+        "reference": [
+          654,
+          650
+        ],
+        "error": 38.93482238472401,
+        "nearby": [
+          679.249,
+          679.799
+        ],
+        "contrast": 18.567,
+        "hit": true,
+        "file": "soho1510/full_soho1510_080708_1019.gif"
+      },
+      {
+        "utc": "2008-07-08 10:42",
+        "phase": "fit",
+        "predicted": [
+          677.8147,
+          677.4962
+        ],
+        "reference": [
+          652,
+          647
+        ],
+        "error": 39.95518677881513,
+        "nearby": [
+          677.905,
+          677.473
+        ],
+        "contrast": 19.369,
+        "hit": true,
+        "file": "soho1510/full_soho1510_080708_1042.gif"
+      },
+      {
+        "utc": "2008-07-08 11:18",
+        "phase": "fit",
+        "predicted": [
+          675.74,
+          673.9992
+        ],
+        "reference": [
+          649,
+          643
+        ],
+        "error": 40.93871029526942,
+        "nearby": [
+          675.619,
+          673.964
+        ],
+        "contrast": 18.613,
+        "hit": true,
+        "file": "soho1510/full_soho1510_080708_1118.gif"
+      },
+      {
+        "utc": "2008-07-08 11:42",
+        "phase": "fit",
+        "predicted": [
+          674.3569,
+          671.6679
+        ],
+        "reference": [
+          647,
+          640
+        ],
+        "error": 41.84800912851174,
+        "nearby": [
+          674.248,
+          671.603
+        ],
+        "contrast": 17.908,
+        "hit": true,
+        "file": "soho1510/full_soho1510_080708_1142.gif"
+      },
+      {
+        "utc": "2008-07-08 12:18",
+        "phase": "forecast",
+        "predicted": [
+          672.2822,
+          668.1709
+        ],
+        "reference": [
+          644,
+          635
+        ],
+        "error": 43.591185389365094,
+        "nearby": [
+          671.856,
+          667.8
+        ],
+        "contrast": 16.684,
+        "hit": true,
+        "file": "soho1510/full_soho1510_080708_1218.gif"
+      },
+      {
+        "utc": "2008-07-08 12:42",
+        "phase": "forecast",
+        "predicted": [
+          670.8991,
+          665.8396
+        ],
+        "reference": [
+          642,
+          632
+        ],
+        "error": 44.50029785259869,
+        "nearby": [
+          670.341,
+          665.381
+        ],
+        "contrast": 16.21,
+        "hit": true,
+        "file": "soho1510/full_soho1510_080708_1242.gif"
+      },
+      {
+        "utc": "2008-07-08 13:18",
+        "phase": "forecast",
+        "predicted": [
+          668.8245,
+          662.3427
+        ],
+        "reference": [
+          639,
+          628
+        ],
+        "error": 45.48540253246089,
+        "nearby": [
+          667.798,
+          661.546
+        ],
+        "contrast": 17.865,
+        "hit": true,
+        "file": "soho1510/full_soho1510_080708_1318.gif"
+      }
+    ],
+    "tested": 2413175,
+    "sha256": "505c4d10b79b00d663045efb0a660cb130fed448d26c94dca709dcaaa9dce068",
+    "candidates": 7,
+    "score": 15.82672,
+    "rms": 0.1175,
+    "velocity": [
+      -0.05762978475715199,
+      -0.09713784540653386
+    ],
+    "shuffled_fit_hits": 0,
+    "shuffled_tracks": 10
+  },
+  {
+    "code": "E",
+    "name": "SOHO-732",
+    "source": "https://sungrazer.nrl.navy.mil/sites/sungrazer/files/images/sets/soho732.zip",
+    "archive_count": 23,
+    "recovered": false,
+    "forecast_pass": false,
+    "image_hits": 0,
+    "passed": false,
+    "n": 9,
+    "total": 12,
+    "rows": [
+      {
+        "utc": "2004-01-25 17:42",
+        "phase": "fit",
+        "predicted": [
+          434.5463,
+          -26.864
+        ],
+        "reference": [
+          233,
+          715
+        ],
+        "error": 768.7542556237917,
+        "nearby": null,
+        "contrast": 0.0,
+        "hit": false,
+        "file": "soho732/full_soho732_040125_1742.gif"
+      },
+      {
+        "utc": "2004-01-25 18:18",
+        "phase": "fit",
+        "predicted": [
+          495.0016,
+          -1.3467
+        ],
+        "reference": [
+          238,
+          710
+        ],
+        "error": 756.349092683696,
+        "nearby": null,
+        "contrast": 0.0,
+        "hit": false,
+        "file": "soho732/full_soho732_040125_1818.gif"
+      },
+      {
+        "utc": "2004-01-25 18:42",
+        "phase": "fit",
+        "predicted": [
+          535.3052,
+          15.6647
+        ],
+        "reference": [
+          242,
+          708
+        ],
+        "error": 751.9016611054467,
+        "nearby": [
+          534.606,
+          14.731
+        ],
+        "contrast": 19.473,
+        "hit": true,
+        "file": "soho732/full_soho732_040125_1842.gif"
+      },
+      {
+        "utc": "2004-01-25 19:42",
+        "phase": "fit",
+        "predicted": [
+          636.0641,
+          58.1935
+        ],
+        "reference": [
+          247,
+          700
+        ],
+        "error": 750.524121764957,
+        "nearby": [
+          636.063,
+          60.003
+        ],
+        "contrast": 22.647,
+        "hit": true,
+        "file": "soho732/full_soho732_040125_1942.gif"
+      },
+      {
+        "utc": "2004-01-25 20:18",
+        "phase": "fit",
+        "predicted": [
+          696.5194,
+          83.7107
+        ],
+        "reference": [
+          255,
+          695
+        ],
+        "error": 754.064976557624,
+        "nearby": [
+          697.968,
+          81.608
+        ],
+        "contrast": 21.106,
+        "hit": true,
+        "file": "soho732/full_soho732_040125_2018.gif"
+      },
+      {
+        "utc": "2004-01-25 20:42",
+        "phase": "fit",
+        "predicted": [
+          736.823,
+          100.7222
+        ],
+        "reference": [
+          257,
+          693
+        ],
+        "error": 762.2487151198353,
+        "nearby": [
+          736.779,
+          102.134
+        ],
+        "contrast": 7.016,
+        "hit": true,
+        "file": "soho732/full_soho732_040125_2042.gif"
+      },
+      {
+        "utc": "2004-01-25 21:18",
+        "phase": "fit",
+        "predicted": [
+          797.2783,
+          126.2394
+        ],
+        "reference": [
+          263,
+          688
+        ],
+        "error": 775.2601328349407,
+        "nearby": [
+          796.97,
+          126.841
+        ],
+        "contrast": 5.03,
+        "hit": true,
+        "file": "soho732/full_soho732_040125_2118.gif"
+      },
+      {
+        "utc": "2004-01-25 21:42",
+        "phase": "fit",
+        "predicted": [
+          837.5819,
+          143.2509
+        ],
+        "reference": [
+          266,
+          684
+        ],
+        "error": 786.838901909673,
+        "nearby": null,
+        "contrast": 1.533,
+        "hit": false,
+        "file": "soho732/full_soho732_040125_2142.gif"
+      },
+      {
+        "utc": "2004-01-25 22:18",
+        "phase": "fit",
+        "predicted": [
+          898.0373,
+          168.7681
+        ],
+        "reference": [
+          270,
+          680
+        ],
+        "error": 809.8079437551227,
+        "nearby": [
+          897.641,
+          167.981
+        ],
+        "contrast": 16.759,
+        "hit": true,
+        "file": "soho732/full_soho732_040125_2218.gif"
+      },
+      {
+        "utc": "2004-01-25 23:18",
+        "phase": "forecast",
+        "predicted": [
+          998.7962,
+          211.2968
+        ],
+        "reference": [
+          279,
+          672
+        ],
+        "error": 854.6075169483826,
+        "nearby": null,
+        "contrast": 0.0,
+        "hit": false,
+        "file": "soho732/full_soho732_040125_2318.gif"
+      },
+      {
+        "utc": "2004-01-26 00:23",
+        "phase": "forecast",
+        "predicted": [
+          1107.9517,
+          257.3696
+        ],
+        "reference": [
+          290,
+          663
+        ],
+        "error": 913.0065744215921,
+        "nearby": null,
+        "contrast": 0.0,
+        "hit": false,
+        "file": "soho732/full_soho732_040126_0023.gif"
+      },
+      {
+        "utc": "2004-01-26 00:43",
+        "phase": "forecast",
+        "predicted": [
+          1141.538,
+          271.5459
+        ],
+        "reference": [
+          292,
+          660
+        ],
+        "error": 934.1367144325342,
+        "nearby": null,
+        "contrast": 0.0,
+        "hit": false,
+        "file": "soho732/full_soho732_040126_0043.gif"
+      }
+    ],
+    "tested": 3012147,
+    "sha256": "11ab83d57830260625f5c64346f366cefee820db425b2e7180ed68bb6bf8fe84",
+    "candidates": 9,
+    "score": 2.58593,
+    "rms": 1.5483,
+    "velocity": [
+      1.6793151487634284,
+      0.7088119793105899
+    ],
+    "shuffled_fit_hits": 0,
+    "shuffled_tracks": 10
+  },
+  {
+    "code": "F",
+    "name": "SOHO-1264",
+    "source": "https://sungrazer.nrl.navy.mil/sites/sungrazer/files/images/sets/soho1264.zip",
+    "archive_count": 62,
+    "recovered": true,
+    "forecast_pass": true,
+    "image_hits": 2,
+    "passed": true,
+    "n": 9,
+    "total": 12,
+    "rows": [
+      {
+        "utc": "2007-02-05 14:42",
+        "phase": "fit",
+        "predicted": [
+          85.7355,
+          893.8462
+        ],
+        "reference": [
+          85,
+          895
+        ],
+        "error": 1.3682889643639278,
+        "nearby": [
+          85.807,
+          893.753
+        ],
+        "contrast": 6.32,
+        "hit": true,
+        "file": "soho1264/full_soho1264_070205_1442.gif"
+      },
+      {
+        "utc": "2007-02-05 17:18",
+        "phase": "fit",
+        "predicted": [
+          105.6237,
+          874.7848
+        ],
+        "reference": [
+          106,
+          876
+        ],
+        "error": 1.2721292112045677,
+        "nearby": [
+          105.535,
+          874.828
+        ],
+        "contrast": 8.356,
+        "hit": true,
+        "file": "soho1264/full_soho1264_070205_1718.gif"
+      },
+      {
+        "utc": "2007-02-05 17:42",
+        "phase": "fit",
+        "predicted": [
+          108.6834,
+          871.8522
+        ],
+        "reference": [
+          109,
+          873
+        ],
+        "error": 1.1906638484475403,
+        "nearby": [
+          108.522,
+          872.069
+        ],
+        "contrast": 8.901,
+        "hit": true,
+        "file": "soho1264/full_soho1264_070205_1742.gif"
+      },
+      {
+        "utc": "2007-02-05 18:18",
+        "phase": "fit",
+        "predicted": [
+          113.273,
+          867.4534
+        ],
+        "reference": [
+          113,
+          868
+        ],
+        "error": 0.6109832730934712,
+        "nearby": [
+          113.493,
+          867.327
+        ],
+        "contrast": 9.486,
+        "hit": true,
+        "file": "soho1264/full_soho1264_070205_1818.gif"
+      },
+      {
+        "utc": "2007-02-05 18:42",
+        "phase": "fit",
+        "predicted": [
+          116.3327,
+          864.5209
+        ],
+        "reference": [
+          117,
+          865
+        ],
+        "error": 0.8214779972707805,
+        "nearby": [
+          116.261,
+          864.55
+        ],
+        "contrast": 11.406,
+        "hit": true,
+        "file": "soho1264/full_soho1264_070205_1842.gif"
+      },
+      {
+        "utc": "2007-02-05 19:42",
+        "phase": "fit",
+        "predicted": [
+          123.982,
+          857.1896
+        ],
+        "reference": [
+          124,
+          858
+        ],
+        "error": 0.810599876634541,
+        "nearby": [
+          123.884,
+          857.137
+        ],
+        "contrast": 14.535,
+        "hit": true,
+        "file": "soho1264/full_soho1264_070205_1942.gif"
+      },
+      {
+        "utc": "2007-02-05 20:18",
+        "phase": "fit",
+        "predicted": [
+          128.5716,
+          852.7908
+        ],
+        "reference": [
+          129,
+          853
+        ],
+        "error": 0.47675066858895243,
+        "nearby": [
+          128.701,
+          852.832
+        ],
+        "contrast": 10.273,
+        "hit": true,
+        "file": "soho1264/full_soho1264_070205_2018.gif"
+      },
+      {
+        "utc": "2007-02-05 20:42",
+        "phase": "fit",
+        "predicted": [
+          131.6313,
+          849.8582
+        ],
+        "reference": [
+          132,
+          851
+        ],
+        "error": 1.1998528784813445,
+        "nearby": [
+          131.657,
+          849.869
+        ],
+        "contrast": 11.797,
+        "hit": true,
+        "file": "soho1264/full_soho1264_070205_2042.gif"
+      },
+      {
+        "utc": "2007-02-05 21:18",
+        "phase": "fit",
+        "predicted": [
+          136.2209,
+          845.4594
+        ],
+        "reference": [
+          137,
+          846
+        ],
+        "error": 0.9482853842594239,
+        "nearby": [
+          136.194,
+          845.39
+        ],
+        "contrast": 12.102,
+        "hit": true,
+        "file": "soho1264/full_soho1264_070205_2118.gif"
+      },
+      {
+        "utc": "2007-02-05 21:42",
+        "phase": "forecast",
+        "predicted": [
+          139.2806,
+          842.5269
+        ],
+        "reference": [
+          139,
+          843
+        ],
+        "error": 0.5500545154800917,
+        "nearby": [
+          139.492,
+          842.227
+        ],
+        "contrast": 13.616,
+        "hit": true,
+        "file": "soho1264/full_soho1264_070205_2142.gif"
+      },
+      {
+        "utc": "2007-02-05 22:18",
+        "phase": "forecast",
+        "predicted": [
+          143.8702,
+          838.1281
+        ],
+        "reference": [
+          144,
+          838
+        ],
+        "error": 0.18236680070671202,
+        "nearby": [
+          144.052,
+          837.839
+        ],
+        "contrast": 11.079,
+        "hit": true,
+        "file": "soho1264/full_soho1264_070205_2218.gif"
+      },
+      {
+        "utc": "2007-02-05 23:18",
+        "phase": "forecast",
+        "predicted": [
+          151.5194,
+          830.7968
+        ],
+        "reference": [
+          152,
+          831
+        ],
+        "error": 0.5217917209002312,
+        "nearby": [
+          156.168,
+          828.686
+        ],
+        "contrast": 22.3,
+        "hit": false,
+        "file": "soho1264/full_soho1264_070205_2318.gif"
+      }
+    ],
+    "tested": 3851010,
+    "sha256": "bb0b7ef0b1e9fd5482cd7e7c23b67ed17471a808244101be6e3c874a3ca1abef",
+    "candidates": 7,
+    "score": 14.61855,
+    "rms": 0.1507,
+    "velocity": [
+      0.12748816997938314,
+      -0.12218884180373803
+    ],
+    "shuffled_fit_hits": 0,
+    "shuffled_tracks": 10
+  }
+]
