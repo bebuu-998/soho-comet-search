@@ -1,0 +1,9 @@
+# Retain original byte sequences, including source files in the trial manifest.
+* -text
+*.fits binary
+*.png binary
+*.jpg binary
+*.mp4 binary
+*.zip binary
+*.ttf binary
+*.npz binary

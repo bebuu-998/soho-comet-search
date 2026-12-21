@@ -1,0 +1,23 @@
+utc,fitted_x_iswa,fitted_y_iswa,estimated_x_registered,estimated_y_registered,near_peak_x_iswa,near_peak_y_iswa,peak_check,peak_contrast,distance_to_nearest_peak_px,original
+20261220 23:12,62.312,970.408,118.275,1018.285,,,0,2.065,5.27,https://iswa.ccmc.gsfc.nasa.gov/iswa_data_tree/observation/solar/soho/lasco-c2/2026/12/20261220_2312_c2.png
+20261220 23:24,64.69,962.131,119.691,1009.79,64,962,1,2.879,0.702,https://iswa.ccmc.gsfc.nasa.gov/iswa_data_tree/observation/solar/soho/lasco-c2/2026/12/20261220_2324_c2.png
+20261220 23:36,67.145,953.779,121.173,1001.211,,,0,2.379,3.717,https://iswa.ccmc.gsfc.nasa.gov/iswa_data_tree/observation/solar/soho/lasco-c2/2026/12/20261220_2336_c2.png
+20261220 23:48,69.675,945.352,122.723,992.551,,,0,12.866,5.574,https://iswa.ccmc.gsfc.nasa.gov/iswa_data_tree/observation/solar/soho/lasco-c2/2026/12/20261220_2348_c2.png
+20261221 00:00,72.283,936.852,124.34,983.807,72,937,1,4.017,0.319,https://iswa.ccmc.gsfc.nasa.gov/iswa_data_tree/observation/solar/soho/lasco-c2/2026/12/20261221_0000_c2.png
+20261221 00:12,74.966,928.277,126.025,974.981,75,928,1,2.581,0.279,https://iswa.ccmc.gsfc.nasa.gov/iswa_data_tree/observation/solar/soho/lasco-c2/2026/12/20261221_0012_c2.png
+20261221 00:24,77.726,919.627,127.777,966.073,,,0,1.718,1.766,https://iswa.ccmc.gsfc.nasa.gov/iswa_data_tree/observation/solar/soho/lasco-c2/2026/12/20261221_0024_c2.png
+20261221 00:36,80.562,910.903,129.596,957.082,79,912,1,3.607,1.909,https://iswa.ccmc.gsfc.nasa.gov/iswa_data_tree/observation/solar/soho/lasco-c2/2026/12/20261221_0036_c2.png
+20261221 00:48,83.475,902.105,131.483,948.008,84,901,1,4.69,1.224,https://iswa.ccmc.gsfc.nasa.gov/iswa_data_tree/observation/solar/soho/lasco-c2/2026/12/20261221_0048_c2.png
+20261221 01:26,93.201,873.754,137.901,918.73,93,873,1,2.615,0.781,https://iswa.ccmc.gsfc.nasa.gov/iswa_data_tree/observation/solar/soho/lasco-c2/2026/12/20261221_0126_c2.png
+20261221 01:36,95.888,866.17,139.702,910.887,96,865,1,2.943,1.175,https://iswa.ccmc.gsfc.nasa.gov/iswa_data_tree/observation/solar/soho/lasco-c2/2026/12/20261221_0136_c2.png
+20261221 01:48,99.183,857.0,141.926,901.401,100,856,1,3.106,1.292,https://iswa.ccmc.gsfc.nasa.gov/iswa_data_tree/observation/solar/soho/lasco-c2/2026/12/20261221_0148_c2.png
+20261221 02:00,102.553,847.756,144.216,891.832,,,0,6.985,7.651,https://iswa.ccmc.gsfc.nasa.gov/iswa_data_tree/observation/solar/soho/lasco-c2/2026/12/20261221_0200_c2.png
+20261221 02:12,106.0,838.438,146.574,882.18,,,0,1.763,1.562,https://iswa.ccmc.gsfc.nasa.gov/iswa_data_tree/observation/solar/soho/lasco-c2/2026/12/20261221_0212_c2.png
+20261221 02:24,109.523,829.045,149.0,872.445,,,0,2.256,1.809,https://iswa.ccmc.gsfc.nasa.gov/iswa_data_tree/observation/solar/soho/lasco-c2/2026/12/20261221_0224_c2.png
+20261221 02:36,113.123,819.578,151.492,862.628,,,0,1.652,4.163,https://iswa.ccmc.gsfc.nasa.gov/iswa_data_tree/observation/solar/soho/lasco-c2/2026/12/20261221_0236_c2.png
+20261221 02:48,116.799,810.036,154.052,852.729,,,0,2.302,2.046,https://iswa.ccmc.gsfc.nasa.gov/iswa_data_tree/observation/solar/soho/lasco-c2/2026/12/20261221_0248_c2.png
+20261221 03:00,120.551,800.42,156.679,842.747,,,0,2.348,3.756,https://iswa.ccmc.gsfc.nasa.gov/iswa_data_tree/observation/solar/soho/lasco-c2/2026/12/20261221_0300_c2.png
+20261221 03:12,124.38,790.73,159.374,832.682,,,0,16.95,9.775,https://iswa.ccmc.gsfc.nasa.gov/iswa_data_tree/observation/solar/soho/lasco-c2/2026/12/20261221_0312_c2.png
+20261221 03:24,128.285,780.966,162.136,822.535,,,0,5.66,10.824,https://iswa.ccmc.gsfc.nasa.gov/iswa_data_tree/observation/solar/soho/lasco-c2/2026/12/20261221_0324_c2.png
+20261221 03:36,132.266,771.127,164.965,812.305,,,0,5.193,12.598,https://iswa.ccmc.gsfc.nasa.gov/iswa_data_tree/observation/solar/soho/lasco-c2/2026/12/20261221_0336_c2.png
+20261221 03:48,136.324,761.214,167.862,801.992,134,759,1,2.673,3.21,https://iswa.ccmc.gsfc.nasa.gov/iswa_data_tree/observation/solar/soho/lasco-c2/2026/12/20261221_0348_c2.png

@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+.env*
+*.log
+comet-lab/batches/
+comet-lab/live/fitscrop.npz
+comet-lab/live/resid-*.npy
+comet-lab/live/stills/
+comet-film/out/f*.png
+comet-film/out/screening40.jpg
+comet-film/out/joins40.jpg
+outputs/*.zip
+*.tmp
