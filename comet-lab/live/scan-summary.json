@@ -1,0 +1,51 @@
+{
+  "c2": {
+    "first": "20261220_1136_c2.png",
+    "last": "20261221_0848_c2.png",
+    "exposures": 100,
+    "windows": 19,
+    "tracks": 21,
+    "proposals": 5364947,
+    "screen": [
+      [
+        "20261221_0048.json",
+        0
+      ],
+      [
+        "20261221_0412.json",
+        0
+      ]
+    ],
+    "excluded_windows": []
+  },
+  "ccor2img": {
+    "first": "20261220_1045_ccor2_1024by960.jpg",
+    "last": "20261221_1030_ccor2_1024by960.jpg",
+    "exposures": 96,
+    "windows": 19,
+    "tracks": 92,
+    "proposals": 16872181,
+    "screen": [
+      [
+        "20261220_2245.json",
+        3
+      ]
+    ],
+    "excluded_windows": []
+  },
+  "ccor1img": {
+    "first": "20261220_1030_ccor1_1024by960.jpg",
+    "last": "20261221_1030_ccor1_1024by960.jpg",
+    "exposures": 89,
+    "windows": 17,
+    "tracks": 57,
+    "proposals": 15862790,
+    "screen": [],
+    "excluded_windows": [
+      "20261221_0000.json",
+      "20261221_0115.json",
+      "20261221_0230.json",
+      "20261221_0345.json"
+    ]
+  }
+}
